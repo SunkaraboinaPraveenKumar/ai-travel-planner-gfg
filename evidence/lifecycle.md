@@ -30,7 +30,7 @@ Project: Wayfinder, a new independent project in this workspace. Evidence reflec
 ## 6. Document — complete
 
 - **Artifacts:** [`README.md`](../README.md), [`AGENTS.md`](../AGENTS.md), this evidence pack.
-- **Evidence:** setup/test instructions, module/command guidance, synthetic-data rule, provenance expectations, and publishing gate documented. Final command results recorded above.
+- **Evidence:** setup/test instructions, module/command guidance, synthetic-data rule, provenance expectations, and publishing gate documented. Added the repository-local skill `.agents/skills/wayfinder-trip-planner/SKILL.md` for future work on provider boundaries, provenance, sanity checks, and scoped regeneration. Final command results recorded above.
 
 ## 7. Ship — source published; deployment pending
 
@@ -42,7 +42,7 @@ Project: Wayfinder, a new independent project in this workspace. Evidence reflec
 
 - **Artifacts:** `.github/workflows/ci.yml` plus npm scripts for `test`, `build`, `lint`, `dev`, and `preview`.
 - **Behavior:** CI runs the offline tests, production build, and lint on pushes and pull requests to `main`, with a manual workflow dispatch option. Action versions are pinned to immutable official release commits; permissions are read-only. It does not deploy, use secrets, or run on a schedule.
-- **Evidence:** local `npm.cmd test`, `npm.cmd run build`, and `npm.cmd run lint` previously passed. The first hosted run completed successfully on workflow commit `e25568e`: [Actions run 46244619282](https://github.com/SunkaraboinaPraveenKumar/ai-travel-planner-gfg/actions/runs/46244619282) (`push`, conclusion `success`).
+- **Evidence:** local `npm.cmd test`, `npm.cmd run build`, and `npm.cmd run lint` previously passed. Hosted runs completed successfully: [46244619282](https://github.com/SunkaraboinaPraveenKumar/ai-travel-planner-gfg/actions/runs/46244619282) and [46244769890](https://github.com/SunkaraboinaPraveenKumar/ai-travel-planner-gfg/actions/runs/46244769890), both `push` events with `success` conclusions.
 
 ## Evidence integrity notes
 

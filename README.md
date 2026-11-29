@@ -35,4 +35,4 @@ GitHub Actions runs the same test, production build, and lint commands on pushes
 
 ## Project notes
 
-See [AGENTS.md](AGENTS.md) for project-specific guidance, [UNDERSTAND.md](UNDERSTAND.md) for problem and acceptance criteria, and [evidence/lifecycle.md](evidence/lifecycle.md) for honest stage status. No public repository or live deployment has been created. Publishing/deployment requires the user's review and approval.
+See [AGENTS.md](AGENTS.md) for project-specific guidance, [UNDERSTAND.md](UNDERSTAND.md) for problem and acceptance criteria, and [evidence/lifecycle.md](evidence/lifecycle.md) for stage evidence. The repository is public at [github.com/SunkaraboinaPraveenKumar/ai-travel-planner-gfg](https://github.com/SunkaraboinaPraveenKumar/ai-travel-planner-gfg); no live deployment exists. The project skill is in `.agents/skills/wayfinder-trip-planner/SKILL.md` and can be invoked as `$wayfinder-trip-planner` for applicable Wayfinder tasks.

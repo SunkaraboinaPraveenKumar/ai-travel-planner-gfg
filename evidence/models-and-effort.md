@@ -7,8 +7,8 @@ Only record details visible during work. The conversation identifies the assista
 | Understand | GPT-6 | unknown | User brief and new-folder inspection |
 | Plan | GPT-6 | unknown | Official Vite and React documentation checked |
 | Build | GPT-6 | unknown | Project implementation |
-| Test | GPT-6 | unknown | Offline test/build/lint commands pending results |
-| Review | GPT-6 | unknown | Review pending |
-| Document | GPT-6 | unknown | Evidence and setup documentation |
-| Ship | GPT-6 | unknown | No publication/deployment performed |
-| Automate | GPT-6 | unknown | GitHub Actions CI on push/PR; no scheduled workflow |
+| Test | GPT-6 | unknown | Six synthetic offline tests pass; build and lint pass |
+| Review | GPT-6 | unknown | Source review completed; rendered browser review remains pending |
+| Document | GPT-6 | unknown | Setup/evidence docs and repository-local skill |
+| Ship | GPT-6 | unknown | Public source repo pushed; no website deployment |
+| Automate | GPT-6 | unknown | GitHub Actions CI and repository-local skill; no scheduled workflow |

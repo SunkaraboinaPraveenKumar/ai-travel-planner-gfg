@@ -4,6 +4,7 @@
 - [x] Record test, production build, and lint results in `evidence/lifecycle.md`.
 - [ ] Complete browser/viewport screenshot review and keyboard accessibility pass; the local server did not remain available in this session.
 - [x] Include `AGENTS.md`, synthetic-only tests, setup/run instructions, and lifecycle evidence.
+- [x] Add the repository-local Wayfinder skill: `.agents/skills/wayfinder-trip-planner/SKILL.md`.
 - [x] Add GitHub Actions CI for offline tests, build, and lint on `main` pushes and pull requests.
 - [x] Verify first hosted CI run passed: [run 46244619282](https://github.com/SunkaraboinaPraveenKumar/ai-travel-planner-gfg/actions/runs/46244619282).
 - [x] Publish source to the user-provided [public GitHub repository](https://github.com/SunkaraboinaPraveenKumar/ai-travel-planner-gfg) and verify the `main` ref.

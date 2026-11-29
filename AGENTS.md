@@ -6,6 +6,7 @@
 - `src/App.tsx` owns the responsive trip-planning UI, editing state, and local saved-trip workflow.
 - `src/trip.ts` owns domain types, provider interfaces, deterministic synthetic providers, budget math, sanity heuristics, and immutable day replacement.
 - `src/trip.test.ts` tests the offline provider and planning logic using Vitest and synthetic fixtures only.
+- `.agents/skills/wayfinder-trip-planner/SKILL.md` carries Wayfinder-specific guidance for future trip-planning changes; invoke it with `$wayfinder-trip-planner` when applicable.
 - `src/App.css` and `src/index.css` contain the presentation layer. Keep the interface responsive and keyboard accessible.
 - No server or external provider integration exists yet. Any future AI/place-search adapter must implement the small interfaces in `src/trip.ts`; keep credentials in a server-side service and never put secrets in browser code.
 
