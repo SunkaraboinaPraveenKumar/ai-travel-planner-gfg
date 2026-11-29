@@ -42,7 +42,7 @@ Project: Wayfinder, a new independent project in this workspace. Evidence reflec
 
 - **Artifacts:** `.github/workflows/ci.yml` plus npm scripts for `test`, `build`, `lint`, `dev`, and `preview`.
 - **Behavior:** CI runs the offline tests, production build, and lint on pushes and pull requests to `main`, with a manual workflow dispatch option. Action versions are pinned to immutable official release commits; permissions are read-only. It does not deploy, use secrets, or run on a schedule.
-- **Evidence:** local `npm.cmd test`, `npm.cmd run build`, and `npm.cmd run lint` previously passed. The first hosted Actions run after publishing this workflow will be checked and recorded separately.
+- **Evidence:** local `npm.cmd test`, `npm.cmd run build`, and `npm.cmd run lint` previously passed. The first hosted run completed successfully on workflow commit `e25568e`: [Actions run 46244619282](https://github.com/SunkaraboinaPraveenKumar/ai-travel-planner-gfg/actions/runs/46244619282) (`push`, conclusion `success`).
 
 ## Evidence integrity notes
 
