@@ -1,0 +1,32 @@
+# Wayfinder agent guidance
+
+## Stack and modules
+
+- React 19 + TypeScript 7 + Vite 8.4; browser-only single-page app.
+- `src/App.tsx` owns the responsive trip-planning UI, editing state, and local saved-trip workflow.
+- `src/trip.ts` owns domain types, provider interfaces, deterministic synthetic providers, budget math, sanity heuristics, and immutable day replacement.
+- `src/trip.test.ts` tests the offline provider and planning logic using Vitest and synthetic fixtures only.
+- `src/App.css` and `src/index.css` contain the presentation layer. Keep the interface responsive and keyboard accessible.
+- No server or external provider integration exists yet. Any future AI/place-search adapter must implement the small interfaces in `src/trip.ts`; keep credentials in a server-side service and never put secrets in browser code.
+
+## Commands
+
+Run from the repository root:
+
+- Install: `npm ci` (PowerShell users can run `npm.cmd ci` if script execution blocks `npm.ps1`.)
+- Development: `npm run dev` / `npm.cmd run dev`
+- Production build and TypeScript check: `npm run build` / `npm.cmd run build`
+- Offline tests: `npm test` / `npm.cmd test`
+- Lint: `npm run lint` / `npm.cmd run lint`
+- Preview production build: `npm run preview` / `npm.cmd run preview`
+
+## Project safety rules
+
+- Use synthetic fixtures only. Tests and the default demo must never call external APIs.
+- Never claim data is verified unless a connected source returned it. Preserve source and confidence (`verified`, `estimated`, `unavailable`) with each factual value; demo values are estimates.
+- Never invent precise travel times, opening hours, ratings, or live prices. Qualitative route cautions are heuristics, not map results.
+- Keep user-entered trip details in browser storage for this demo. Do not transmit, log, or commit them. Do not add analytics or real user fixtures.
+- Do not read or copy files, assets, data, Git history, configuration, credentials, or dependencies from the prior local project. Work only in this new repository.
+- `.env.example` is placeholders only. Do not commit `.env`, `.env.local`, API keys, access tokens, or other credentials.
+- Keep saved-trip regeneration scoped to the selected day. Update `replaceTripDay` or add tests before changing that behavior.
+- Do not publish, deploy, create paid accounts/services, or enable recurring automation without the user's approval.

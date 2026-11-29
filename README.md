@@ -1,0 +1,36 @@
+# Wayfinder
+
+Wayfinder helps turn a few trip preferences into an editable day-by-day plan. It includes a deterministic demo, budget estimates by category, heuristic pacing checks, scoped day regeneration, and local save/revisit. All current place, hotel, and cost suggestions are synthetic and explicitly estimated. There is no connected AI, map, place-search, or booking service.
+
+## Run locally
+
+Requirements: Node.js 20.19+ (22.12+ also supported by Vite; this project was scaffolded with Node 24.13.0) and npm.
+
+```sh
+npm ci
+npm run dev
+```
+
+On PowerShell, use `npm.cmd ci` and `npm.cmd run dev` if execution policy blocks the `npm.ps1` shim. Open the local URL Vite prints in the terminal. No API key or `.env` file is required. Trips are saved in the current browser's local storage; clearing browser storage removes them.
+
+## Verify
+
+```sh
+npm test
+npm run build
+npm run lint
+```
+
+Tests use only synthetic data and make no network calls.
+
+## How the demo works
+
+- The trip form captures origin, destination, dates, length, party size, budget, interests, and special requirements.
+- The itinerary is editable and can regenerate one selected day. Other days remain intact.
+- The trip sanity check flags more than three stops in one day, several area clusters, and estimates above the stated budget. Route warnings are heuristics; confirm transfers with a live map.
+- Each suggested cost and place detail is labeled as an estimate. The optional stay card is a synthetic area suggestion and does not identify a queried property. No current prices, ratings, hours, or travel times are live-verified.
+- The AI and place search boundaries are defined in `src/trip.ts`; future providers must keep secrets server-side and preserve provenance.
+
+## Project notes
+
+See [AGENTS.md](AGENTS.md) for project-specific guidance, [UNDERSTAND.md](UNDERSTAND.md) for problem and acceptance criteria, and [evidence/lifecycle.md](evidence/lifecycle.md) for honest stage status. No public repository or live deployment has been created. Publishing/deployment requires the user's review and approval.
