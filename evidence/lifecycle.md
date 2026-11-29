@@ -38,10 +38,11 @@ Project: Wayfinder, a new independent project in this workspace. Evidence reflec
 - **Runnable path:** setup and run instructions are in `README.md`; `npm.cmd run build` succeeded locally. A Vite preview process could not be reached from a follow-up local HTTP request in this sandbox, so a served-page smoke check remains open.
 - **Deployment:** no website or live URL has been deployed. A deploy target/service has not been chosen or approved; do not claim a live URL.
 
-## 8. Automate — local commands complete
+## 8. Automate — GitHub Actions CI configured
 
-- **Artifacts:** npm scripts for `test`, `build`, `lint`, `dev`, and `preview`; `AGENTS.md` documents repeatable commands.
-- **Evidence:** `npm.cmd test`, `npm.cmd run build`, and `npm.cmd run lint` were run successfully. No recurring or hosted automation is enabled. A hosted workflow would require publication context and user review.
+- **Artifacts:** `.github/workflows/ci.yml` plus npm scripts for `test`, `build`, `lint`, `dev`, and `preview`.
+- **Behavior:** CI runs the offline tests, production build, and lint on pushes and pull requests to `main`, with a manual workflow dispatch option. Action versions are pinned to immutable official release commits; permissions are read-only. It does not deploy, use secrets, or run on a schedule.
+- **Evidence:** local `npm.cmd test`, `npm.cmd run build`, and `npm.cmd run lint` previously passed. The first hosted Actions run after publishing this workflow will be checked and recorded separately.
 
 ## Evidence integrity notes
 

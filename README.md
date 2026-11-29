@@ -23,6 +23,8 @@ npm run lint
 
 Tests use only synthetic data and make no network calls.
 
+GitHub Actions runs the same test, production build, and lint commands on pushes and pull requests targeting `main`. The workflow is CI only; it does not deploy the app or request secrets.
+
 ## How the demo works
 
 - The trip form captures origin, destination, dates, length, party size, budget, interests, and special requirements.

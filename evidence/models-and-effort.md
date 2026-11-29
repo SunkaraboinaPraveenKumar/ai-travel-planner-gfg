@@ -11,4 +11,4 @@ Only record details visible during work. The conversation identifies the assista
 | Review | GPT-6 | unknown | Review pending |
 | Document | GPT-6 | unknown | Evidence and setup documentation |
 | Ship | GPT-6 | unknown | No publication/deployment performed |
-| Automate | GPT-6 | unknown | Local npm scripts; no hosted/recurring automation |
+| Automate | GPT-6 | unknown | GitHub Actions CI on push/PR; no scheduled workflow |

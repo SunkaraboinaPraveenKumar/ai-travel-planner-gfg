@@ -20,6 +20,8 @@ Run from the repository root:
 - Lint: `npm run lint` / `npm.cmd run lint`
 - Preview production build: `npm run preview` / `npm.cmd run preview`
 
+GitHub Actions CI runs `npm ci`, `npm test`, `npm run build`, and `npm run lint` on pushes and pull requests to `main`. The workflow has read-only repository permission and performs no deployment.
+
 ## Project safety rules
 
 - Use synthetic fixtures only. Tests and the default demo must never call external APIs.

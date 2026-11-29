@@ -4,6 +4,7 @@
 - [x] Record test, production build, and lint results in `evidence/lifecycle.md`.
 - [ ] Complete browser/viewport screenshot review and keyboard accessibility pass; the local server did not remain available in this session.
 - [x] Include `AGENTS.md`, synthetic-only tests, setup/run instructions, and lifecycle evidence.
+- [x] Add GitHub Actions CI for offline tests, build, and lint on `main` pushes and pull requests.
 - [x] Publish source to the user-provided [public GitHub repository](https://github.com/SunkaraboinaPraveenKumar/ai-travel-planner-gfg) and verify the `main` ref.
 - [x] Document the runnable local setup (`npm ci`, `npm run dev`) and confirm the production build succeeds.
 - [ ] Verify the served preview in a browser or capture a live URL. Preview HTTP verification was unavailable in this sandbox; no live deployment is claimed.
