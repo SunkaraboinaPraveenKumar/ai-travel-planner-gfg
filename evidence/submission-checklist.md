@@ -4,8 +4,8 @@
 - [x] Record test, production build, and lint results in `evidence/lifecycle.md`.
 - [ ] Complete browser/viewport screenshot review and keyboard accessibility pass; the local server did not remain available in this session.
 - [x] Include `AGENTS.md`, synthetic-only tests, setup/run instructions, and lifecycle evidence.
-- [ ] Create and verify a public GitHub repository after presenting the concrete repository state and receiving approval.
-- [ ] Create and verify a runnable release or live URL after presenting the release candidate and receiving approval.
-- [ ] Update this checklist with final repository/release links and evidence only after they actually exist.
+- [x] Publish source to the user-provided [public GitHub repository](https://github.com/SunkaraboinaPraveenKumar/ai-travel-planner-gfg) and verify the `main` ref.
+- [x] Document the runnable local setup (`npm ci`, `npm run dev`) and confirm the production build succeeds.
+- [ ] Verify the served preview in a browser or capture a live URL. Preview HTTP verification was unavailable in this sandbox; no live deployment is claimed.
 
-Current local result: six offline tests pass, lint passes, and the production build succeeds. Run instructions are documented; local HTTP preview was not validated in this sandbox. No public URL exists.
+Current result: the public repository is available at the link above; six offline tests pass, lint passes, and the production build succeeds. The local run path is documented. No website/live URL exists.

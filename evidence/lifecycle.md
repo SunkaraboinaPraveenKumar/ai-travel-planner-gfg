@@ -32,10 +32,11 @@ Project: Wayfinder, a new independent project in this workspace. Evidence reflec
 - **Artifacts:** [`README.md`](../README.md), [`AGENTS.md`](../AGENTS.md), this evidence pack.
 - **Evidence:** setup/test instructions, module/command guidance, synthetic-data rule, provenance expectations, and publishing gate documented. Final command results recorded above.
 
-## 7. Ship — local release ready; public ship approval gated
+## 7. Ship — source published; deployment pending
 
-- **Current state:** `npm.cmd run build` generated a successful local production build. The documented run paths are `npm run dev` and `npm run preview`, but serving the build was not validated in this sandbox. No GitHub remote, public repository, published website, or deployment exists.
-- **Next:** present concrete repository and release state and ask the user before public publishing/deployment. Do not claim a live URL until one exists.
+- **Repository:** [github.com/SunkaraboinaPraveenKumar/ai-travel-planner-gfg](https://github.com/SunkaraboinaPraveenKumar/ai-travel-planner-gfg). The user supplied the target after the approval request; it had no refs before publishing. The clean `main` history was pushed and remote refs verified at `c13e0ac` before this evidence update.
+- **Runnable path:** setup and run instructions are in `README.md`; `npm.cmd run build` succeeded locally. A Vite preview process could not be reached from a follow-up local HTTP request in this sandbox, so a served-page smoke check remains open.
+- **Deployment:** no website or live URL has been deployed. A deploy target/service has not been chosen or approved; do not claim a live URL.
 
 ## 8. Automate — local commands complete
 
@@ -47,3 +48,9 @@ Project: Wayfinder, a new independent project in this workspace. Evidence reflec
 - Default provider fixtures are synthetic; tests do not call external APIs.
 - No API-backed value is marked verified. A `verified` state exists in the type contract for a future source-backed response, but the demo does not use it.
 - Model/reasoning visibility is recorded in [`models-and-effort.md`](models-and-effort.md); unknown means the UI did not expose the value.
+
+## Publication record
+
+- Source was pushed to the user-provided public GitHub target. The `main` branch contains the Understand, implementation, and documentation commits.
+- No credentials or real travel records were committed. `.env`, `node_modules`, and `dist` are ignored.
+- A live deployment remains undone.

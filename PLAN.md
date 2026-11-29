@@ -21,4 +21,4 @@ Dependencies added: React/React DOM, TypeScript, Vite, React plugin and type pac
 2. Implement the synthetic, editable demo (complete): intake, itinerary, estimate provenance, pacing/budget cards, local save/revisit.
 3. Test and review: offline unit tests, TypeScript production build, and lint pass. Browser/viewport and keyboard review remains pending because the dev server did not stay available.
 4. Document and prepare release: `AGENTS.md`, README, lifecycle evidence, setup and checklist complete.
-5. Local production release build succeeds; serving the preview is not validated in this sandbox. Show repository and release state for explicit approval before public GitHub publishing or deployment.
+5. Production build succeeds and the source is published to the user-provided GitHub target. The local setup path is documented; served-page validation and live deployment remain open. No deployment was performed.
