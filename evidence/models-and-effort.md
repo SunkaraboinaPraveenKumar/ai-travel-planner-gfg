@@ -10,5 +10,5 @@ Only record details visible during work. The conversation identifies the assista
 | Test | GPT-6 | unknown | Six synthetic offline tests pass; build and lint pass |
 | Review | GPT-6 | unknown | Source review completed; rendered browser review remains pending |
 | Document | GPT-6 | unknown | Requirements/design/tasks traceability docs, setup/evidence docs, and repository-local skill |
-| Ship | GPT-6 | unknown | Public source repo pushed; no website deployment |
-| Automate | GPT-6 | unknown | GitHub Actions CI and repository-local skill; no scheduled workflow |
+| Ship | GPT-6 | unknown | Public source repo; Pages workflow configured, Pages activation pending |
+| Automate | GPT-6 | unknown | GitHub Actions CI and Pages workflows, plus repository-local skill; no scheduled workflow |

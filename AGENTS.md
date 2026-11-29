@@ -21,7 +21,7 @@ Run from the repository root:
 - Lint: `npm run lint` / `npm.cmd run lint`
 - Preview production build: `npm run preview` / `npm.cmd run preview`
 
-GitHub Actions CI runs `npm ci`, `npm test`, `npm run build`, and `npm run lint` on pushes and pull requests to `main`. The workflow has read-only repository permission and performs no deployment.
+GitHub Actions CI (`.github/workflows/ci.yml`) runs `npm ci`, `npm test`, `npm run build`, and `npm run lint` on pushes and pull requests to `main`; it has read-only repository permission. The separate Pages workflow builds/tests/lints and deploys on pushes to `main` or manual dispatch. It uses `PAGES_BASE_PATH=/ai-travel-planner-gfg/` only for the Pages build. GitHub Pages must be enabled in repository Settings → Pages with source GitHub Actions before the first deploy. No API keys or stored secret values are used; the deploy job receives only scoped GitHub Pages and OIDC token permissions. It does not run on a schedule.
 
 ## Spec-driven changes
 

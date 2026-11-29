@@ -25,6 +25,10 @@ Tests use only synthetic data and make no network calls.
 
 GitHub Actions runs the same test, production build, and lint commands on pushes and pull requests targeting `main`. The workflow is CI only; it does not deploy the app or request secrets.
 
+## Deploy to GitHub Pages
+
+The separate `.github/workflows/deploy-pages.yml` workflow builds and publishes `dist` on pushes to `main` and manual dispatch. Before the first run, a repository admin must open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. The workflow applies the repository base path during its build; local development remains rooted at `/`. If Pages is not enabled yet, the first deployment run will fail at the Pages setup step; enable the source above and rerun it. The site URL will appear in the successful run's `github-pages` environment. The app needs no backend or API key; the deploy job uses GitHub's short-lived token with scoped Pages permissions.
+
 ## How the demo works
 
 - The trip form captures origin, destination, dates, length, party size, budget, interests, and special requirements.
@@ -35,4 +39,4 @@ GitHub Actions runs the same test, production build, and lint commands on pushes
 
 ## Project notes
 
-See [requirements.md](requirements.md), [design.md](design.md), and [tasks.md](tasks.md) for the spec and ordered work plan. The requirements trace to the original brief and pre-build Understand artifact; the design and task files are later implementation traceability. See [AGENTS.md](AGENTS.md) for project guidance and [evidence/lifecycle.md](evidence/lifecycle.md) for stage evidence. The repository is public at [github.com/SunkaraboinaPraveenKumar/ai-travel-planner-gfg](https://github.com/SunkaraboinaPraveenKumar/ai-travel-planner-gfg); no live deployment exists. The project skill is in `.agents/skills/wayfinder-trip-planner/SKILL.md` and can be invoked as `$wayfinder-trip-planner` for applicable Wayfinder tasks.
+See [requirements.md](requirements.md), [design.md](design.md), and [tasks.md](tasks.md) for the spec and ordered work plan. The requirements trace to the original brief and pre-build Understand artifact; the design and task files are later implementation traceability. See [AGENTS.md](AGENTS.md) for project guidance and [evidence/lifecycle.md](evidence/lifecycle.md) for stage evidence. The repository is public at [github.com/SunkaraboinaPraveenKumar/ai-travel-planner-gfg](https://github.com/SunkaraboinaPraveenKumar/ai-travel-planner-gfg). GitHub Pages deployment is configured, but the repository Pages source still needs to be enabled and a successful run verified before a live URL can be reported. The project skill is in `.agents/skills/wayfinder-trip-planner/SKILL.md` and can be invoked as `$wayfinder-trip-planner` for applicable Wayfinder tasks.

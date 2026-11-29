@@ -15,7 +15,9 @@ Wayfinder is a responsive, browser-only trip-planning workspace. The main screen
 - **`src/trip.ts`:** request/trip/provenance types, `AIPlannerProvider` and `PlaceSearchProvider`, deterministic demo providers, sanity checks, budget totals, and `replaceTripDay`.
 - **`src/trip.test.ts`:** offline unit tests using synthetic inputs.
 - **`src/App.css` and `src/index.css`:** responsive presentation and shared styles.
-- **`.github/workflows/ci.yml`:** read-only GitHub Actions workflow for install, tests, build, and lint. It does not deploy.
+- **`vite.config.ts`:** accepts `PAGES_BASE_PATH` for the GitHub Pages build; defaults to `/` locally.
+- **`.github/workflows/ci.yml`:** read-only GitHub Actions workflow for install, tests, build, and lint on pushes and pull requests.
+- **`.github/workflows/deploy-pages.yml`:** separate GitHub Pages build/deploy workflow for pushes to `main` and manual dispatch. It checks tests and lint before publishing `dist`.
 - **`.agents/skills/wayfinder-trip-planner/SKILL.md`:** project-specific rules for future trip-planning changes.
 
 ## Data flow
@@ -33,7 +35,7 @@ Wayfinder is a responsive, browser-only trip-planning workspace. The main screen
 - Do not call a provider from tests or expose service credentials in the client.
 - A future live AI or place-search service must be added behind the provider interfaces with credentials and requests handled server-side.
 - Never relabel synthetic or inferred values as verified.
-- No accounts, analytics, booking flow, recurring job, or deployment pipeline are part of this design.
+- No accounts, analytics, or booking flow are part of this design. GitHub Pages is the static deployment target; repository Settings must enable GitHub Actions as the Pages source before the first deployment. There are no scheduled workflows.
 
 ## Deliberate constraints and follow-up gaps
 

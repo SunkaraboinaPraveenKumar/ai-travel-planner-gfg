@@ -33,17 +33,17 @@ Project: Wayfinder, a new independent project in this workspace. Evidence reflec
 - **Artifacts:** [`requirements.md`](../requirements.md), [`design.md`](../design.md), [`tasks.md`](../tasks.md), [`README.md`](../README.md), [`AGENTS.md`](../AGENTS.md), this evidence pack.
 - **Evidence:** setup/test instructions, ordered task dependencies, module/command guidance, synthetic-data rule, provenance expectations, and publishing gate documented. Added the repository-local skill `.agents/skills/wayfinder-trip-planner/SKILL.md` for future work on provider boundaries, provenance, sanity checks, and scoped regeneration. Final command results recorded above.
 
-## 7. Ship — source published; deployment pending
+## 7. Ship — deployment workflow prepared; Pages activation pending
 
 - **Repository:** [github.com/SunkaraboinaPraveenKumar/ai-travel-planner-gfg](https://github.com/SunkaraboinaPraveenKumar/ai-travel-planner-gfg). The user supplied the target after the approval request; it had no refs before publishing. The clean `main` history was pushed and remote refs verified at `c13e0ac` before this evidence update.
-- **Runnable path:** setup and run instructions are in `README.md`; `npm.cmd run build` succeeded locally. A Vite preview process could not be reached from a follow-up local HTTP request in this sandbox, so a served-page smoke check remains open.
-- **Deployment:** no website or live URL has been deployed. A deploy target/service has not been chosen or approved; do not claim a live URL.
+- **Runnable path:** setup and run instructions are in `README.md`; `npm.cmd run build` succeeds. With `PAGES_BASE_PATH=/ai-travel-planner-gfg/`, the generated script and stylesheet URLs correctly include the repository path. A Vite preview process could not be reached from a follow-up local HTTP request in this sandbox, so a served-page smoke check remains open.
+- **Deployment:** `.github/workflows/deploy-pages.yml` is configured for `main` pushes and manual dispatch. A read-only Pages API check returned 404 before setup, so a repository admin must select **Settings → Pages → Build and deployment → Source → GitHub Actions**. The deployment workflow may fail until this one-time setting is enabled. No live URL is claimed yet.
 
-## 8. Automate — GitHub Actions CI configured
+## 8. Automate — CI and Pages workflows configured
 
-- **Artifacts:** `.github/workflows/ci.yml` plus npm scripts for `test`, `build`, `lint`, `dev`, and `preview`.
-- **Behavior:** CI runs the offline tests, production build, and lint on pushes and pull requests to `main`, with a manual workflow dispatch option. Action versions are pinned to immutable official release commits; permissions are read-only. It does not deploy, use secrets, or run on a schedule.
-- **Evidence:** local `npm.cmd test`, `npm.cmd run build`, and `npm.cmd run lint` previously passed. Hosted runs completed successfully: [46244619282](https://github.com/SunkaraboinaPraveenKumar/ai-travel-planner-gfg/actions/runs/46244619282) and [46244769890](https://github.com/SunkaraboinaPraveenKumar/ai-travel-planner-gfg/actions/runs/46244769890), both `push` events with `success` conclusions.
+- **Artifacts:** `.github/workflows/ci.yml`, `.github/workflows/deploy-pages.yml`, and npm scripts for `test`, `build`, `lint`, `dev`, and `preview`.
+- **Behavior:** CI runs offline tests, build, and lint on pushes and pull requests to `main`. The Pages workflow runs tests and lint, builds with the Pages base path, uploads `dist`, and deploys on `main` pushes or manual dispatch. Action versions are pinned to immutable official release commits. Build has read-only contents/pages-read permissions; only the deploy job receives Pages write and OIDC permissions. No API keys or stored repository secrets are used; no schedule is configured.
+- **Evidence:** local `npm.cmd test` (6 passed), `npm.cmd run lint`, and a build with `PAGES_BASE_PATH=/ai-travel-planner-gfg/` succeeded; generated asset URLs include the repository path. Previous hosted CI runs: [46244619282](https://github.com/SunkaraboinaPraveenKumar/ai-travel-planner-gfg/actions/runs/46244619282) and [46244769890](https://github.com/SunkaraboinaPraveenKumar/ai-travel-planner-gfg/actions/runs/46244769890), both successful. Pages activation is still pending.
 
 ## Evidence integrity notes
 
@@ -55,4 +55,4 @@ Project: Wayfinder, a new independent project in this workspace. Evidence reflec
 
 - Source was pushed to the user-provided public GitHub target. The `main` branch contains the Understand, implementation, and documentation commits.
 - No credentials or real travel records were committed. `.env`, `node_modules`, and `dist` are ignored.
-- A live deployment remains undone.
+- A live deployment remains pending the Pages source setting and successful deploy run.

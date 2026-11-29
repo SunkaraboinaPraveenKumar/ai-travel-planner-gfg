@@ -19,7 +19,7 @@ Tasks are ordered by dependency: requirements before design, design before imple
 | 9 | Document operating guidance and Codex lifecycle evidence. | Done | `README.md`, `AGENTS.md`, `evidence/`. |
 | 10 | Add automated CI for tests, build, and lint. | Done | `.github/workflows/ci.yml`; hosted runs passed. |
 | 11 | Review browser rendering, mobile layout, and keyboard accessibility; capture screenshots. | Open | Not completed in the sandbox; required before marking Review fully complete. |
-| 12 | Prepare a live deployment. | User-owned / not started | User said they will handle deployment. No live URL is claimed. |
+| 12 | Configure GitHub Pages deployment and verify the live URL. | Workflow configured; activation pending | `.github/workflows/deploy-pages.yml` builds and deploys `dist`; local build verified with the repo base path. Repository Pages is not enabled yet; a repo admin must set Settings → Pages → Source to GitHub Actions, then rerun the workflow and capture the URL. |
 
 ## Next-task rule
 
