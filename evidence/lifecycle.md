@@ -7,10 +7,11 @@ Project: Wayfinder, a new independent project in this workspace. Evidence reflec
 - **Artifact:** [`UNDERSTAND.md`](../UNDERSTAND.md)
 - **Evidence:** problem, traveler/user, assumptions, risks, acceptance checks, and a four-week plan documented before implementation.
 
-## 2. Plan — complete
+## 2. Plan — complete, with later spec traceability
 
-- **Artifact:** [`PLAN.md`](../PLAN.md)
-- **Evidence:** React + TypeScript + Vite selected after inspecting this folder/toolchain and checking official Vite/React documentation; provider boundaries, domain model, confidence labels, and heuristic checks specified.
+- **Original artifacts:** [`UNDERSTAND.md`](../UNDERSTAND.md) was written before implementation; stack selection was made before scaffolding. [`PLAN.md`](../PLAN.md) records the stack and implementation approach.
+- **Traceability artifacts:** [`requirements.md`](../requirements.md), [`design.md`](../design.md), and [`tasks.md`](../tasks.md) formalize the original brief, as-built design, and dependency-ordered task sequence. These three files were added after the original build; they do not claim to have guided it as documents.
+- **Evidence:** React + TypeScript + Vite selected after inspecting this folder/toolchain and checking official Vite/React documentation; provider boundaries, domain model, confidence labels, and heuristic checks recorded.
 
 ## 3. Build — complete
 
@@ -29,8 +30,8 @@ Project: Wayfinder, a new independent project in this workspace. Evidence reflec
 
 ## 6. Document — complete
 
-- **Artifacts:** [`README.md`](../README.md), [`AGENTS.md`](../AGENTS.md), this evidence pack.
-- **Evidence:** setup/test instructions, module/command guidance, synthetic-data rule, provenance expectations, and publishing gate documented. Added the repository-local skill `.agents/skills/wayfinder-trip-planner/SKILL.md` for future work on provider boundaries, provenance, sanity checks, and scoped regeneration. Final command results recorded above.
+- **Artifacts:** [`requirements.md`](../requirements.md), [`design.md`](../design.md), [`tasks.md`](../tasks.md), [`README.md`](../README.md), [`AGENTS.md`](../AGENTS.md), this evidence pack.
+- **Evidence:** setup/test instructions, ordered task dependencies, module/command guidance, synthetic-data rule, provenance expectations, and publishing gate documented. Added the repository-local skill `.agents/skills/wayfinder-trip-planner/SKILL.md` for future work on provider boundaries, provenance, sanity checks, and scoped regeneration. Final command results recorded above.
 
 ## 7. Ship — source published; deployment pending
 

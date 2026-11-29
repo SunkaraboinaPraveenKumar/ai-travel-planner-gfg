@@ -23,6 +23,12 @@ Run from the repository root:
 
 GitHub Actions CI runs `npm ci`, `npm test`, `npm run build`, and `npm run lint` on pushes and pull requests to `main`. The workflow has read-only repository permission and performs no deployment.
 
+## Spec-driven changes
+
+- For new product work, start with `requirements.md`, then update `design.md`, and break implementation into ordered dependencies in `tasks.md` before editing code.
+- Select the earliest open task in `tasks.md`; keep its acceptance check and design decision current as work changes.
+- Preserve the provenance note in these files: they formalize the original brief and as-built project after the initial implementation; do not claim they were authored before the original build.
+
 ## Project safety rules
 
 - Use synthetic fixtures only. Tests and the default demo must never call external APIs.

@@ -5,10 +5,10 @@ Only record details visible during work. The conversation identifies the assista
 | Stage | Model visible | Reasoning effort visible | Notes |
 | --- | --- | --- | --- |
 | Understand | GPT-6 | unknown | User brief and new-folder inspection |
-| Plan | GPT-6 | unknown | Official Vite and React documentation checked |
+| Plan | GPT-6 | unknown | Initial stack/plan decisions; requirements/design/tasks later formalized with explicit provenance |
 | Build | GPT-6 | unknown | Project implementation |
 | Test | GPT-6 | unknown | Six synthetic offline tests pass; build and lint pass |
 | Review | GPT-6 | unknown | Source review completed; rendered browser review remains pending |
-| Document | GPT-6 | unknown | Setup/evidence docs and repository-local skill |
+| Document | GPT-6 | unknown | Requirements/design/tasks traceability docs, setup/evidence docs, and repository-local skill |
 | Ship | GPT-6 | unknown | Public source repo pushed; no website deployment |
 | Automate | GPT-6 | unknown | GitHub Actions CI and repository-local skill; no scheduled workflow |

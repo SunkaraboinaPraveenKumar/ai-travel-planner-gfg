@@ -1,0 +1,42 @@
+# Wayfinder Requirements
+
+## Provenance and status
+
+This document formalizes the original Wayfinder request. Its source is the user's original product brief and [`UNDERSTAND.md`](UNDERSTAND.md), which was written before implementation began. The original brief and Understand artifact guided the build. This requirements file is a later traceability artifact; it does not claim to have existed before the code.
+
+Status below means whether the current project satisfies the requirement, not when a particular file was written.
+
+## Problem and users
+
+Travelers need to turn a destination, dates, group needs, budget, and interests into a practical itinerary. A useful plan should help with pacing and cost while making uncertainty visible. The primary user is a traveler or group organizer planning a leisure trip.
+
+## Functional requirements
+
+| ID | Requirement | Acceptance check | Current status |
+| --- | --- | --- | --- |
+| R1 | Collect origin, destination, start date or flexible dates, duration, traveler count, budget, interests, and special requirements. | The trip form contains all fields and accepts flexible dates. | Met |
+| R2 | Generate an editable, day-by-day itinerary and optional stay suggestions. | A deterministic plan renders days, stops, editable stop notes, and a stay card. | Met for demo; stay is a synthetic area suggestion, not a property search |
+| R3 | Let the traveler regenerate one day without replacing the rest of the itinerary. | Regeneration replaces only the selected day; unit test confirms sibling days retain identity. | Met |
+| R4 | Detect overpacked days and potentially unrealistic transfer gaps. | More than three stops or more than two areas produces a warning; route cautions ask the user to verify with a live map. | Met as a heuristic; no route engine is connected |
+| R5 | Estimate costs by category and warn when the estimate exceeds the budget. | Category totals, budget comparison, and over-budget warning are displayed. | Met for synthetic estimates |
+| R6 | Mark factual suggestions with source confidence; do not invent precise live facts. | Synthetic facts are labeled estimated; unconnected travel times, hours, and ratings are labeled unavailable. | Met for the demo |
+| R7 | Save and revisit trips. | Save and restore a trip using this browser's local storage. | Met; storage is local to the browser |
+| R8 | Keep the demo usable without API keys; isolate AI and place search behind providers. | Default behavior uses synthetic providers; tests make no network requests. | Met |
+
+## Quality and safety requirements
+
+- Do not copy code, assets, data, configuration, credentials, Git history, or dependencies from the separate existing project.
+- Do not commit secrets, tokens, or real traveler records. `.env.example` contains placeholders only.
+- Do not put external provider credentials in browser code. A real provider requires a server-side adapter.
+- Keep source and confidence attached to data. Only mark information verified when an actual source returned it.
+- Avoid precise travel times, live prices, ratings, and opening hours unless a connected source supplies them.
+- Use synthetic fixtures for tests; tests must not call real services.
+- Keep the app responsive and operable with keyboard controls. Browser/viewport and keyboard review is still pending.
+
+## Scope limits and known gaps
+
+- The current product is a browser-only demo. It has no user accounts, cloud sync, booking, live AI, map, or place search.
+- The demo collects interests and special requirements, but its deterministic fixture does not personalize the itinerary from those fields.
+- The demo UI currently displays USD; the request model carries a currency field, but currency selection is not exposed.
+- The local production build passes. A served-page smoke check and screenshots have not been completed in this sandbox.
+
