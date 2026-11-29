@@ -34,9 +34,10 @@ The separate `.github/workflows/deploy-pages.yml` workflow builds and publishes 
 - The trip form captures origin, destination, dates, length, party size, budget, interests, and special requirements.
 - The itinerary is editable and can regenerate one selected day. Other days remain intact.
 - The trip sanity check flags more than three stops in one day, several area clusters, and estimates above the stated budget. Route warnings are heuristics; confirm transfers with a live map.
-- The India demo includes curated Jaipur, Agra, Varanasi, and Mumbai plans, INR category allowances, Wikimedia Commons destination photos with author/license credits, and per-stop Google Maps search links. Map links open a search and do not calculate routes.
+- The India demo includes eight metro hubs (Delhi, Mumbai, Chennai, Hyderabad, Bengaluru, Kolkata, Ahmedabad, Pune), plus Jaipur, Agra, Varanasi, Goa, Amritsar, Shillong/Sohra, Dharamshala, and Tirupati. Browse sacred journeys, heritage, beaches/coast, waterfalls, and mountain/nature. Jaipur, Pune, Tirupati, Chennai, Kolkata, Amritsar, Hyderabad, Delhi, and Dharamshala plans include religious-site suggestions. Destination cards use Wikimedia Commons photos with author/license credits; itinerary stops link to Google Maps searches, not calculated routes.
 - Category budget amounts and the optional stay area card are synthetic estimates; the stay card does not identify a queried property. Unknown stop entry prices are labeled unavailable. No current prices, ratings, hours, or travel times are live-verified.
 - Saved trips are stored only in this browser. The full saved list is browsable; sample-city cards are not inserted as fake saved trips.
+- Destination source notes, including landmark references and photo licensing/attribution, are in [evidence/india-sources.md](evidence/india-sources.md).
 - The AI and place search boundaries are defined in `src/trip.ts`; future providers must keep secrets server-side and preserve provenance.
 
 ## Project notes

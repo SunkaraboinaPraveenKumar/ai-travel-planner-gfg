@@ -2,6 +2,16 @@
 
 Project: Wayfinder, a new independent project in this workspace. Evidence reflects work completed here only; no files or Git history were read from or copied from the separate existing project.
 
+## India destination breadth iteration (2026-11-29)
+
+- **Understand / Plan:** the follow-up request was translated into explicit categories in `requirements.md` and `design.md`, with ordered work in `tasks.md` before this iteration's implementation.
+- **Build:** expanded the sample catalog to 16 Indian destination guides: Jaipur, Agra, Varanasi, Mumbai, Delhi, Hyderabad, Chennai, Goa, Amritsar, Shillong/Sohra, Dharamshala, Bengaluru/Bangalore, Kolkata, Ahmedabad, Pune, and Tirupati. Added eight metro hubs; sacred, heritage/architecture, coast, waterfalls, and mountains/nature classifications; corresponding deterministic sample itineraries; and licensed Commons photos with author/license/source references in `evidence/india-sources.md`.
+- **Test:** `npm.cmd test` passed (9 tests, 1 file); `npm.cmd run build` passed with Vite 8.4.0; `npm.cmd run lint` passed. The tests use local synthetic fixtures and make no external API calls. The initial sandbox command hit a Windows `EPERM` resolving Vite in `node_modules`; rerunning test/build with filesystem access succeeded.
+- **Review:** inspected the local Vite preview. Confirmed all 13 destination cards and category labels render, and selecting Metro cities filters to Delhi, Mumbai, Hyderabad, Chennai, Bengaluru, and Kolkata. The Jaipur sample image and attribution rendered. No mobile viewport review or screenshot artifact is claimed for this iteration.
+- **Document:** updated `requirements.md`, `design.md`, `tasks.md`, `README.md`, `AGENTS.md`, and the repository-local Wayfinder skill. Source attribution inventory is `evidence/india-sources.md`.
+- **Ship:** this breadth update is local only and has not been pushed or deployed. The current public repository and Pages deployment still reflect the remote state. The local branch currently includes the earlier India commit `049de0d` plus this iteration; publish only after showing the final commit/release state and receiving approval.
+- **Automate:** existing CI and Pages workflows are unchanged. Their configured push behavior means approval to publish will also trigger the repository's existing automation; no new recurring task or third-party service was added.
+
 ## India-focused iteration (2026-11-29)
 
 - **Understand / Plan:** updated `requirements.md`, `design.md`, and the ordered iteration tasks before implementation.

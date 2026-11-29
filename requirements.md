@@ -51,6 +51,15 @@ Travelers need to turn a destination, dates, group needs, budget, and interests 
 - Keep synthetic cost estimates explicitly estimated and leave live prices, hours, ratings, and route times unavailable.
 - Keep generic fallback for unsupported destinations and preserve scoped day regeneration.
 
+## India breadth update
+
+- Extend the curated demo beyond four cities to include major metro cities, significant religious destinations, historic built heritage, beaches, waterfalls, and mountain/nature regions.
+- Let travelers browse and start from categorized sample destinations rather than typing every location from scratch.
+- Each destination guide must have a matching image with author/license attribution and named, city-contextual stops; unsupported locations continue to use the generic template.
+- Keep faith sites described respectfully, with no inferred ritual/access details, and clearly treat all plans as suggestions requiring local/current checks.
+- Cover Delhi, Mumbai, Chennai, Hyderabad, Bengaluru, Kolkata, Ahmedabad, and Pune as metro hubs; include major temple and religious-site suggestions such as Kapaleeshwarar, Dagdusheth Ganpati, Pataleshwar, Dakshineswar Kali, and Tirumala Venkateswara, alongside architecture/heritage, beach, waterfall, and mountain/nature sample categories with filters to browse them.
+- Match city names and aliases as complete tokens to avoid false matches such as Agra inside Niagara.
+
 ## Acceptance
 
 - Default demo opens on an Indian itinerary with India-specific place names and INR budget.

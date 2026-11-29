@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { formatMoney, getDestinationGuide, googleMapsSearchUrl, mockPlannerProvider, replaceTripDay, sanityCheck, STORAGE_KEY, type Trip, type TripRequest } from './trip'
+import { formatMoney, getDestinationGuide, googleMapsSearchUrl, listDestinationGuides, mockPlannerProvider, replaceTripDay, sanityCheck, STORAGE_KEY, type DestinationCategory, type Trip, type TripRequest } from './trip'
 import './App.css'
 
 const initialRequest: TripRequest = {
@@ -7,6 +7,7 @@ const initialRequest: TripRequest = {
   travelers: 2, budget: 50000, currency: 'INR', interests: ['Architecture', 'Food', 'History'], requirements: '',
 }
 const interestOptions = ['Architecture', 'Food', 'Nature', 'Museums', 'History', 'Slow travel']
+const destinationCategories: (DestinationCategory | 'All')[] = ['All', 'Metro cities', 'Sacred journeys', 'Heritage & architecture', 'Beaches & coast', 'Waterfalls', 'Mountains & nature']
 
 function readTrips(): Trip[] {
   try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]') as Trip[] } catch { return [] }
@@ -20,9 +21,11 @@ function App() {
   const [editing, setEditing] = useState(false)
   const [toast, setToast] = useState('')
   const [showPlanner, setShowPlanner] = useState(false)
+  const [destinationCategory, setDestinationCategory] = useState<DestinationCategory | 'All'>('All')
   const sanity = useMemo(() => sanityCheck(trip), [trip])
   const day = trip.days[activeDay] ?? trip.days[0]
   const destinationGuide = getDestinationGuide(trip.request.destination)
+  const sampleGuides = listDestinationGuides().filter((guide) => destinationCategory === 'All' || guide.categories.includes(destinationCategory))
 
   useEffect(() => { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedTrips)) }, [savedTrips])
 
@@ -54,7 +57,9 @@ function App() {
   }))
   const toggleInterest = (value: string) => patchRequest('interests', request.interests.includes(value) ? request.interests.filter((item) => item !== value) : [...request.interests, value])
   const pickSample = (city: string) => {
-    const nextRequest = { ...initialRequest, destination: `${city}, India`, currency: 'INR', budget: 50000 }
+    const guide = getDestinationGuide(city)!
+    const destination = guide.state.toLowerCase() === guide.city.toLowerCase() ? `${guide.city}, India` : `${guide.city}, ${guide.state}, India`
+    const nextRequest = { ...initialRequest, destination, currency: 'INR', budget: 50000 }
     setRequest(nextRequest); setTrip(mockPlannerProvider.createTrip(nextRequest)); setActiveDay(0)
   }
 
@@ -75,7 +80,7 @@ function App() {
         <header className="topbar"><div className="breadcrumb">My trips <span>/</span> <strong>{trip.request.destination}</strong></div><div className="top-actions"><span className="demo-badge"><i /> Synthetic demo</span><button className="avatar" aria-label="Guest profile">G</button></div></header>
         <div className="content-wrap">
           <section className="trip-heading">
-            <div className="india-samples"><div><span className="section-kicker">EXPLORE INDIA</span><strong>Start with a city</strong></div>{['Jaipur', 'Agra', 'Varanasi', 'Mumbai'].map((city) => { const guide = getDestinationGuide(city)!; return <button key={city} onClick={() => pickSample(city)}><img src={guide.image} alt={guide.imageAlt} /><span>{city}<small>{guide.state}</small></span></button> })}</div>
+            <div className="india-explorer"><div className="india-explorer-title"><span className="section-kicker">EXPLORE INDIA</span><strong>Find your kind of trip</strong></div><div className="india-categories" role="group" aria-label="Filter Indian destinations">{destinationCategories.map((category) => <button key={category} aria-pressed={destinationCategory === category} className={destinationCategory === category ? 'selected' : ''} onClick={() => setDestinationCategory(category)}>{category}</button>)}</div><div className="india-samples">{sampleGuides.map((guide) => <button key={guide.city} onClick={() => pickSample(guide.city)}><img src={guide.image} alt={guide.imageAlt} /><span>{guide.city}<small>{guide.state}</small><small>{guide.categories.join(' / ')}</small></span></button>)}</div></div>
             <div className="eyebrow"><span className="eyebrow-line" /> YOUR NEXT ADVENTURE</div>
             <div className="title-row"><div><h1>{trip.request.destination.split(',')[0]}</h1><p className="trip-subtitle">A synthetic starting point for your own plans.</p></div><div className="heading-actions"><button className="button secondary" onClick={() => setShowPlanner(true)}><span>✎</span> Edit trip details</button><button className="button primary" onClick={saveTrip}><span>♧</span> Save trip</button></div></div>
             <div className="trip-meta"><span><b>⌖</b> {trip.request.origin} <span className="arrow">→</span> {trip.request.destination}</span><span><b>▦</b> {trip.request.duration} days</span><span><b>♙</b> {trip.request.travelers} travelers</span><span><b>◷</b> {trip.request.startDate ? new Date(`${trip.request.startDate}T12:00:00`).toLocaleDateString('en-IN', { month: 'short', day: 'numeric' }) : 'Dates flexible'}</span></div>

@@ -56,3 +56,7 @@ Wayfinder is a responsive, browser-only trip-planning workspace. The main screen
 Add destination metadata and deterministic city templates inside `src/trip.ts` without adding dependencies or external runtime calls. Each curated city entry owns a photo URL, photo source/attribution/license link, alt text, and synthetic day templates. Unsupported destinations continue through the generic template.
 
 The UI uses the metadata for featured sample-trip cards, saved-trip thumbnails, and itinerary visuals. Stop links are generated with Google Maps' public search URL format and URL-encoded place plus city. This does not calculate routes. Keep all curated cost values and transfer notes marked estimated. Saved trips remain traveler-created browser-local data; never seed examples into the saved list.
+
+## India breadth and categories
+
+Keep the curated destination registry data-driven. Group entries into metro cities, sacred journeys, heritage, coast, waterfalls, and mountains/nature; a destination may carry multiple categories. The same registry drives browse filters, sample selection, itinerary templates, and saved-trip thumbnails, so no city gets a mismatched image. Match destinations carefully to avoid substring collisions. Templates remain synthetic; do not turn hand-curated suggestions into verified venue facts.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getDestinationGuide, googleMapsSearchUrl, mockPlaceSearchProvider, mockPlannerProvider, replaceTripDay, sanityCheck, type TripRequest } from './trip'
+import { getDestinationGuide, googleMapsSearchUrl, listDestinationGuides, mockPlaceSearchProvider, mockPlannerProvider, replaceTripDay, sanityCheck, type TripRequest } from './trip'
 
 const request: TripRequest = {
   origin: 'Sample origin', destination: 'Sample destination', startDate: '2027-04-10', duration: 4,
@@ -29,7 +29,7 @@ describe('synthetic planning providers', () => {
   })
 
   it('creates destination-specific Indian plans with attributed cover metadata', () => {
-    for (const city of ['Jaipur', 'Agra', 'Varanasi', 'Mumbai']) {
+    for (const city of ['Jaipur', 'Agra', 'Varanasi', 'Mumbai', 'Delhi', 'Hyderabad', 'Chennai', 'Goa', 'Amritsar', 'Shillong', 'Dharamshala', 'Bengaluru', 'Kolkata', 'Ahmedabad', 'Pune', 'Tirupati']) {
       const guide = getDestinationGuide(city)
       expect(guide?.imageSource).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/)
       expect(guide?.imageAlt).toBeTruthy()
@@ -40,6 +40,16 @@ describe('synthetic planning providers', () => {
       expect(indiaTrip.hotel.nightly.value).toBe(2500)
       expect(indiaTrip.days.flatMap((day) => day.stops).every((stop) => stop.cost.confidence === 'unavailable' || stop.cost.confidence === 'estimated')).toBe(true)
     }
+  })
+
+  it('covers metro, sacred, heritage, coast, waterfall, and mountain trip types', () => {
+    const categories = new Set(listDestinationGuides().flatMap((guide) => guide.categories))
+    expect(categories).toEqual(new Set(['Metro cities', 'Sacred journeys', 'Heritage & architecture', 'Beaches & coast', 'Waterfalls', 'Mountains & nature']))
+    for (const metro of ['Delhi', 'Mumbai', 'Chennai', 'Hyderabad', 'Bengaluru', 'Kolkata', 'Ahmedabad', 'Pune']) expect(getDestinationGuide(metro)?.categories).toContain('Metro cities')
+    expect(getDestinationGuide('Tirupati')?.days[0].stops[0].name).toContain('Sri Venkateswara')
+    expect(getDestinationGuide('Bangalore, Karnataka')?.city).toBe('Bengaluru')
+    expect(getDestinationGuide('Niagara Falls, Canada')).toBeUndefined()
+    expect(getDestinationGuide('Sohra (Cherrapunji), Meghalaya')?.city).toBe('Shillong')
   })
 
   it('encodes stop and destination in a Google Maps search handoff', () => {

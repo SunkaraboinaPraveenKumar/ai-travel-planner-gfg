@@ -1,5 +1,15 @@
 # Wayfinder Build Tasks
 
+## India breadth iteration (2026-11-29)
+
+| Order | Task | Status | Evidence / notes |
+| --- | --- | --- | --- |
+| 1 | Add requirements/design for metro, sacred, heritage, coast, waterfall, and mountain coverage. | Done | `requirements.md`, `design.md` |
+| 2 | Extend the destination registry and plans across those travel categories; categorize sample cards. | Done | 16 destination guides; eight metro hubs and six category filters in `src/trip.ts` and `src/App.tsx`. |
+| 3 | Verify representative destination names and photo author/license metadata; add offline regression tests. | Done | Commons author/license/source entries documented in `evidence/india-sources.md`; 9 synthetic offline tests pass. |
+| 4 | Run tests/build/lint and review app behavior. | Done | Tests, production build, lint pass; local preview inspected and metro filter exercised; see `evidence/lifecycle.md`. |
+| 5 | Commit locally; push only after explicit approval. | Ready for local commit | Push remains gated on explicit user approval. |
+
 ## India-focused iteration (2026-11-29)
 
 | Order | Task | Status | Evidence / notes |
