@@ -40,3 +40,22 @@ Travelers need to turn a destination, dates, group needs, budget, and interests 
 - The demo UI currently displays USD; the request model carries a currency field, but currency selection is not exposed.
 - The local production build passes. A served-page smoke check and screenshots have not been completed in this sandbox.
 
+# Wayfinder Requirements
+
+## India-focused planning update
+
+- Offer curated deterministic itinerary templates for Indian destinations, using India-relevant defaults and INR.
+- Include prominent sample journeys for Jaipur, Agra, Varanasi, and Mumbai with destination photography and visible attribution.
+- Show a Google Maps search link for each named stop; present it as a search handoff, not verified directions or travel-time data.
+- Show all saved trips in a scrollable list, including each trip destination image, and retain local save/revisit behavior.
+- Keep synthetic cost estimates explicitly estimated and leave live prices, hours, ratings, and route times unavailable.
+- Keep generic fallback for unsupported destinations and preserve scoped day regeneration.
+
+## Acceptance
+
+- Default demo opens on an Indian itinerary with India-specific place names and INR budget.
+- Choosing one of the India sample destinations creates its curated synthetic plan.
+- Photos include descriptive alt text and source/author/license attribution links.
+- Each itinerary stop links to a URL-encoded Google Maps search for the stop and destination.
+- More than four locally saved trips can be browsed and restored; no fake trips are seeded as user-saved.
+- Synthetic tests cover each destination mapping, map URL encoding, estimate provenance, and saved trip list behavior where unit-testable.

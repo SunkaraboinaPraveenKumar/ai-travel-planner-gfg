@@ -1,5 +1,15 @@
 # Wayfinder Build Tasks
 
+## India-focused iteration (2026-11-29)
+
+| Order | Task | Status | Evidence / notes |
+| --- | --- | --- | --- |
+| 1 | Define Indian destinations, photo attribution, map handoff, and saved-trip acceptance. | Done | `requirements.md`, `design.md` |
+| 2 | Add deterministic destination-specific India fixtures, India defaults, featured samples, image attribution, Maps links, and full saved-trip browsing. | Done | `src/trip.ts`, `src/App.tsx`; four city fixtures; all saved trips displayed. |
+| 3 | Add offline regression tests for destination templates, attribution metadata, Maps URLs, and scoped regeneration. | Done | `src/trip.test.ts`; 8 synthetic tests pass. |
+| 4 | Run tests, build, lint, and review changes. | Done, partial visual review | Tests/build/lint pass; local preview inspected. Screenshot and mobile viewport review remain open. |
+| 5 | Commit locally; obtain approval before publishing the update to the public repository. | Open | See publication gate in original user brief and `evidence/lifecycle.md`. |
+
 ## How to read this plan
 
 Tasks are ordered by dependency: requirements before design, design before implementation, then verification and release. The checkboxes report current completion, not a claim that this file existed before the original build or that commits happened in this exact sequence. The original brief and pre-build [`UNDERSTAND.md`](UNDERSTAND.md) guided implementation; this task map records that work and what remains.

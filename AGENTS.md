@@ -9,6 +9,7 @@
 - `.agents/skills/wayfinder-trip-planner/SKILL.md` carries Wayfinder-specific guidance for future trip-planning changes; invoke it with `$wayfinder-trip-planner` when applicable.
 - `src/App.css` and `src/index.css` contain the presentation layer. Keep the interface responsive and keyboard accessible.
 - No server or external provider integration exists yet. Any future AI/place-search adapter must implement the small interfaces in `src/trip.ts`; keep credentials in a server-side service and never put secrets in browser code.
+- Curated India destination metadata, Commons image credits/license links, and Google Maps search URL generation also live in `src/trip.ts`; these image URLs are externally hosted and Maps links are search handoffs, not route results.
 
 ## Commands
 
@@ -34,6 +35,7 @@ GitHub Actions CI (`.github/workflows/ci.yml`) runs `npm ci`, `npm test`, `npm r
 - Use synthetic fixtures only. Tests and the default demo must never call external APIs.
 - Never claim data is verified unless a connected source returned it. Preserve source and confidence (`verified`, `estimated`, `unavailable`) with each factual value; demo values are estimates.
 - Never invent precise travel times, opening hours, ratings, or live prices. Qualitative route cautions are heuristics, not map results.
+- Curated place names are demo suggestions, not source-verified venue status. Show Commons author and license attribution with destination imagery. Never call a Maps search link verified routing.
 - Keep user-entered trip details in browser storage for this demo. Do not transmit, log, or commit them. Do not add analytics or real user fixtures.
 - Do not read or copy files, assets, data, Git history, configuration, credentials, or dependencies from the prior local project. Work only in this new repository.
 - `.env.example` is placeholders only. Do not commit `.env`, `.env.local`, API keys, access tokens, or other credentials.

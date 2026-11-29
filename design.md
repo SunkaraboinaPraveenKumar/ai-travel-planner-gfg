@@ -1,5 +1,11 @@
 # Wayfinder Design
 
+## India destination experience
+
+Add destination metadata and deterministic city templates inside `src/trip.ts` without adding dependencies or external runtime calls. Each curated city entry owns a photo URL, photo source/attribution/license link, alt text, and synthetic day templates. Unsupported destinations continue through the generic template.
+
+The UI uses metadata for featured sample-trip cards, saved-trip thumbnails, and itinerary visuals. Stop links use Google Maps public search URLs with an encoded place and city; this does not calculate routes. Keep curated costs and transfer notes marked estimated. Saved trips remain traveler-created browser-local data; never seed examples into the saved list.
+
 ## Design basis and chronology
 
 The original product direction and acceptance intent came from the user brief and pre-build [`UNDERSTAND.md`](UNDERSTAND.md). The React/TypeScript/Vite choice was made before scaffolding; the detailed architecture was formalized in [`PLAN.md`](PLAN.md) during implementation. This design document consolidates the implemented architecture afterward; it is not presented as a file that preceded implementation.
@@ -45,3 +51,8 @@ Wayfinder is a responsive, browser-only trip-planning workspace. The main screen
 - Browser rendering, mobile screenshots, and keyboard accessibility have not yet been reviewed manually.
 - Production build is successful, but the preview server was not reachable from a follow-up HTTP check in this sandbox.
 
+# India destination experience
+
+Add destination metadata and deterministic city templates inside `src/trip.ts` without adding dependencies or external runtime calls. Each curated city entry owns a photo URL, photo source/attribution/license link, alt text, and synthetic day templates. Unsupported destinations continue through the generic template.
+
+The UI uses the metadata for featured sample-trip cards, saved-trip thumbnails, and itinerary visuals. Stop links are generated with Google Maps' public search URL format and URL-encoded place plus city. This does not calculate routes. Keep all curated cost values and transfer notes marked estimated. Saved trips remain traveler-created browser-local data; never seed examples into the saved list.

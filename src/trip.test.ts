@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { mockPlaceSearchProvider, mockPlannerProvider, replaceTripDay, sanityCheck, type TripRequest } from './trip'
+import { getDestinationGuide, googleMapsSearchUrl, mockPlaceSearchProvider, mockPlannerProvider, replaceTripDay, sanityCheck, type TripRequest } from './trip'
 
 const request: TripRequest = {
   origin: 'Sample origin', destination: 'Sample destination', startDate: '2027-04-10', duration: 4,
@@ -10,7 +10,7 @@ describe('synthetic planning providers', () => {
   it('creates requested day count with explicitly estimated synthetic values', () => {
     const trip = mockPlannerProvider.createTrip(request)
     expect(trip.days).toHaveLength(4)
-    expect(trip.days[0].stops[0].cost).toMatchObject({ confidence: 'estimated', source: 'Wayfinder demo estimate' })
+    expect(trip.days[0].stops[0].cost.confidence).toBe('unavailable')
     expect(trip.hotel.nightly.confidence).toBe('estimated')
     expect(trip.costs.every((line) => line.confidence === 'estimated')).toBe(true)
   })
@@ -24,8 +24,29 @@ describe('synthetic planning providers', () => {
   it('offers synthetic place suggestions through the separate place-search interface', () => {
     const places = mockPlaceSearchProvider.suggestPlaces('Sample destination', ['Food'])
     expect(places.length).toBeGreaterThan(0)
-    expect(places.every((place) => place.cost.confidence === 'estimated')).toBe(true)
+    expect(places.every((place) => place.cost.confidence === 'estimated' || place.cost.confidence === 'unavailable')).toBe(true)
     expect(mockPlaceSearchProvider.suggestPlaces('Kyoto, Japan', []).some((place) => place.area === 'Belém')).toBe(false)
+  })
+
+  it('creates destination-specific Indian plans with attributed cover metadata', () => {
+    for (const city of ['Jaipur', 'Agra', 'Varanasi', 'Mumbai']) {
+      const guide = getDestinationGuide(city)
+      expect(guide?.imageSource).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/)
+      expect(guide?.imageAlt).toBeTruthy()
+      expect(guide?.imageCredit).toBeTruthy()
+      expect(guide?.imageLicense).toBeTruthy()
+      const indiaTrip = mockPlannerProvider.createTrip({ ...request, destination: `${city}, India`, currency: 'INR' })
+      expect(indiaTrip.days[0].stops[0].name).not.toContain('Lisbon')
+      expect(indiaTrip.hotel.nightly.value).toBe(2500)
+      expect(indiaTrip.days.flatMap((day) => day.stops).every((stop) => stop.cost.confidence === 'unavailable' || stop.cost.confidence === 'estimated')).toBe(true)
+    }
+  })
+
+  it('encodes stop and destination in a Google Maps search handoff', () => {
+    const url = googleMapsSearchUrl('Chhatrapati Shivaji Maharaj Vastu Sangrahalaya', 'Mumbai, India')
+    expect(url).toContain('google.com/maps/search/')
+    expect(decodeURIComponent(url)).toContain('Mumbai, India')
+    expect(decodeURIComponent(url)).toContain('Chhatrapati Shivaji Maharaj Vastu Sangrahalaya')
   })
 })
 

@@ -2,6 +2,16 @@
 
 Project: Wayfinder, a new independent project in this workspace. Evidence reflects work completed here only; no files or Git history were read from or copied from the separate existing project.
 
+## India-focused iteration (2026-11-29)
+
+- **Understand / Plan:** updated `requirements.md`, `design.md`, and the ordered iteration tasks before implementation.
+- **Build:** added deterministic Jaipur, Agra, Varanasi, and Mumbai demo plans; INR synthetic category allowances; Commons photos with named author/license and source links; encoded Google Maps search handoffs; and untruncated browser-local saved trip browsing. Samples are never falsely inserted as saved trips.
+- **Test:** expanded synthetic-only unit coverage for India destination mappings, photo attribution metadata, and map URL encoding. Latest result: 8 tests passed, 1 file passed; production build succeeded; lint succeeded.
+- **Review:** inspected the local Vite preview's rendered accessibility content. It showed the Jaipur plan, sample cards, INR totals, source-credit link, and Maps links. Screenshot capture and a mobile viewport pass remain open; this is not claimed as full visual/accessibility review.
+- **Document:** updated README, AGENTS guidance, and the Wayfinder skill with the new destination, attribution, map-link, and unavailable-price rules.
+- **Ship:** the current Pages site is https://sunkaraboinapraveenkumar.github.io/ai-travel-planner-gfg/. The India iteration is prepared locally; it has not been pushed or deployed in this iteration. Await explicit approval before publishing this update.
+- **Automate:** existing CI and Pages workflows remain unchanged. CI runs tests/build/lint on push and pull request; Pages deploys on push to main. No recurring schedule was added.
+
 ## 1. Understand — complete
 
 - **Artifact:** [`UNDERSTAND.md`](../UNDERSTAND.md)
